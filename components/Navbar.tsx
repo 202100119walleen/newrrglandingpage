@@ -36,7 +36,7 @@ export default function Navbar() {
             className={`text-2xl font-bold tracking-tighter ${isScrolled ? "text-dark-900" : "text-white"
               }`}
           >
-            RESOLUTION REALTY REALTY GROUP.<span className="text-gold-500">.</span>
+            RESOLUTION REALTY GROUP.<span className="text-gold-500">.</span>
           </Link>
 
           {/* Desktop Nav */}
