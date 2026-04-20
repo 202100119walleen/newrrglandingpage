@@ -1,26 +1,91 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Design Tokens ─────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Backgrounds */
+  --color-dark-950: #0a0b0d;
+  --color-dark-900: #111318;
+  --color-dark-500: #1e2028;
+  --color-dark-400: #2a2d38;
+
+  /* Primary accent – green */
+  --color-neon-400: #4ADE80;   /* lighter highlight */
+  --color-neon-500: #22C55E;   /* main green       */
+  --color-neon-600: #16A34A;   /* hover / darker   */
+
+  /* Gold aliases → unified to green so Navbar compiles unchanged */
+  --color-gold-400: #4ADE80;
+  --color-gold-500: #22C55E;
+  --color-gold-600: #16A34A;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* Background / foreground shortcuts */
+  --color-background: var(--color-dark-950);
+  --color-foreground: #f0ece4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-dark-950);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scroll / fade utilities ────────────────────────────────── */
+.fade-in-up {
+  animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Infinite marquee (left scroll) ─────────────────────────── */
+@keyframes scrollLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-scroll-left {
+  animation: scrollLeft 30s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover for the parent group */
+.group:hover .animate-scroll-left {
+  animation-play-state: paused;
+}
+
+/* ─── Range input thumb ──────────────────────────────────────── */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-neon-500);
+  cursor: pointer;
+  border: 2px solid var(--color-dark-950);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-neon-500) 20%, transparent);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-neon-500);
+  cursor: pointer;
+  border: 2px solid var(--color-dark-950);
 }
